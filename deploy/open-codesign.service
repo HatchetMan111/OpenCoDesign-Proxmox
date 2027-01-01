@@ -1,0 +1,21 @@
+[Unit]
+Description=Open CoDesign - AI design workbench in the browser (Xvfb + noVNC)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=codesign
+Group=codesign
+WorkingDirectory=/opt/open-codesign
+Environment=HOME=/var/lib/open-codesign
+Environment=NOVNC_DIR=/usr/share/novnc
+Environment=GUI_SCREEN=1440x900
+ExecStart=/opt/open-codesign/bin/desktop-start.sh
+Restart=always
+RestartSec=3
+TimeoutStopSec=20
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
