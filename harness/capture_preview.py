@@ -41,7 +41,7 @@ def capture(browser, width: int, height: int, mobile: bool, out: str) -> None:
         http_credentials={"username": APP_USER, "password": PASSWORD},
     )
     if mobile:
-        kwargs.update(is_mobile=True, has_touch=True, device_scale_factor=2)
+        kwargs.update(is_mobile=True, has_touch=True, device_scale_factor=1)
     ctx = browser.new_context(**kwargs)
     page = ctx.new_page()
     page.goto(DESKTOP_URL, wait_until="domcontentloaded", timeout=30000)
