@@ -789,8 +789,8 @@ if [ -n "${DBUS_SESSION_BUS_ADDRESS:-}" ]; then
     printf '\n' | gnome-keyring-daemon --unlock --components=secrets >/dev/null 2>&1 || true
     for _ in $(seq 1 20); do
         if printf 'probe' | secret-tool store --label='open-codesign keyring probe' \
-            service open-codesign probe >/dev/null 2>&1; then
-            secret-tool clear service open-codesign probe >/dev/null 2>&1 || true
+            service open-codesign >/dev/null 2>&1; then
+            secret-tool clear service open-codesign >/dev/null 2>&1 || true
             : > "$XDG_RUNTIME_DIR/keyring.ok"
             break
         fi
